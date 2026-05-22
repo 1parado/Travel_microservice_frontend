@@ -1,0 +1,416 @@
+@import './theme.css';
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-base);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 链接样式 */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* 覆盖 Element Plus 默认样式，使其更现代化 */
+
+/* 按钮：更圆润，阴影 */
+.el-button {
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500 !important;
+}
+
+.el-button--primary {
+    --el-button-bg-color: var(--primary-color) !important;
+    --el-button-border-color: var(--primary-color) !important;
+    --el-button-hover-bg-color: var(--primary-hover) !important;
+    --el-button-hover-border-color: var(--primary-hover) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+/* 输入框：移除默认边框，使用背景色，聚焦时显示边框 */
+.el-input__wrapper {
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    background-color: #f9fafb !important; /* Gray 50 */
+    border: 1px solid transparent !important;
+    transition: all 0.2s !important;
+}
+
+.el-input__wrapper:hover {
+    background-color: #fff !important;
+    border-color: var(--border-color) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.el-input__wrapper.is-focus {
+    background-color: #fff !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 1px var(--primary-color) !important;
+}
+
+/* 卡片：更柔和的阴影和圆角 */
+.el-card {
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-md) !important;
+    background-color: var(--bg-card) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.el-card:hover {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.el-card__header {
+    border-bottom: 1px solid #f3f4f6 !important;
+    padding: 16px 20px !important;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+.el-card__body {
+    padding: 20px !important;
+}
+
+/* 表格：现代化样式 */
+.el-table {
+    --el-table-header-bg-color: #f9fafb !important;
+    --el-table-row-hover-bg-color: var(--primary-light) !important;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.el-table th.el-table__cell {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* 对话框：圆角和阴影 */
+.el-dialog {
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xl) !important;
+    overflow: hidden;
+}
+
+.el-dialog__header {
+    margin-right: 0 !important;
+    padding: 20px 24px !important;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.el-dialog__body {
+    padding: 24px !important;
+}
+
+.el-dialog__footer {
+    padding: 16px 24px !important;
+    background-color: #f9fafb;
+    border-top: 1px solid #f3f4f6;
+}
+
+/* 通用工具类 */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+/* Travel image-theme primitives */
+.theme-page,
+.hotel-search-container,
+.scenic-search-container,
+.car-rental-container,
+.restaurant-container,
+.community-container,
+.membership-container,
+.imessage-container,
+.passenger-list-container,
+.map-page,
+.page {
+    position: relative;
+    min-height: calc(100vh - 58px);
+    padding: 42px 28px 64px;
+    overflow: hidden;
+    color: #1d2b46;
+    background:
+        radial-gradient(circle at 14% 8%, rgba(86, 160, 255, 0.16), transparent 30%),
+        radial-gradient(circle at 86% 2%, rgba(255, 167, 210, 0.20), transparent 32%),
+        linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+}
+
+.theme-page::before,
+.hotel-search-container::before,
+.scenic-search-container::before,
+.car-rental-container::before,
+.restaurant-container::before,
+.community-container::before,
+.membership-container::before,
+.imessage-container::before,
+.passenger-list-container::before,
+.map-page::before,
+.page::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 58%);
+    content: '';
+}
+
+.theme-page > *,
+.hotel-search-container > *,
+.scenic-search-container > *,
+.car-rental-container > *,
+.restaurant-container > *,
+.community-container > *,
+.membership-container > *,
+.imessage-container > *,
+.passenger-list-container > *,
+.map-page > *,
+.page > * {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-orb,
+.background-blur {
+    position: absolute !important;
+    z-index: 0 !important;
+    width: 340px !important;
+    height: 340px !important;
+    border-radius: 50% !important;
+    opacity: 0.2 !important;
+    filter: blur(34px) !important;
+    pointer-events: none !important;
+    transform: none !important;
+}
+
+.theme-orb-blue,
+.background-blur {
+    top: 92px !important;
+    left: -90px !important;
+    background: #6bb6ff !important;
+}
+
+.theme-orb-rose {
+    top: -120px;
+    right: -80px;
+    background: #ffb9dc;
+}
+
+.theme-search-card,
+.search-card-ios,
+.search-bar,
+.search-card,
+.panel,
+.glass-card,
+.current-card,
+.nav-bar,
+.input-bar {
+    max-width: 1120px;
+    margin: 0 auto 32px !important;
+    padding: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    border-radius: 28px !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    box-shadow: 0 24px 70px rgba(91, 125, 171, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+.theme-product-card,
+.hotel-card,
+.scenic-card,
+.car-card,
+.restaurant-card,
+.post-card,
+.level-item,
+.msg-item {
+    border: 1px solid rgba(255, 255, 255, 0.76) !important;
+    border-radius: 28px !important;
+    background: rgba(255, 255, 255, 0.76) !important;
+    box-shadow: 0 18px 50px rgba(80, 125, 178, 0.14) !important;
+    backdrop-filter: blur(22px) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.theme-product-card:hover,
+.hotel-card:hover,
+.scenic-card:hover,
+.car-card:hover,
+.restaurant-card:hover,
+.post-card:hover,
+.level-item:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(47, 128, 255, 0.18) !important;
+    box-shadow: 0 26px 70px rgba(80, 125, 178, 0.22) !important;
+}
+
+.theme-primary-button,
+.ios-search-btn,
+.search-btn,
+.create-btn,
+.book-btn,
+.confirm-btn,
+.send-btn,
+.el-button--primary {
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #2368ff 0%, #2dbdff 100%) !important;
+    box-shadow: 0 14px 28px rgba(38, 118, 255, 0.28) !important;
+}
+
+.theme-list,
+.hotels-list,
+.scenics-list,
+.cars-grid,
+.restaurants-grid,
+.posts-grid,
+.levels-scroll {
+    max-width: 1120px;
+    margin: 0 auto !important;
+}
+
+.theme-tags,
+.hotel-tags,
+.car-features,
+.tags,
+.location-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.theme-tags .el-tag,
+.hotel-tags .el-tag,
+.car-features span,
+.tags .el-tag,
+.location-tags .tag-item,
+.status-tag {
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: #2c7a58 !important;
+    background: #eaf8ef !important;
+    font-weight: 800 !important;
+}
+
+.theme-empty-state,
+.empty-state,
+.empty-state-ios {
+    max-width: 620px;
+    margin: 56px auto 0 !important;
+    padding: 56px 28px !important;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 30px;
+    color: #6f7d93 !important;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.54);
+    box-shadow: 0 18px 48px rgba(91, 125, 171, 0.12);
+    backdrop-filter: blur(20px);
+}
+
+.theme-empty-icon {
+    display: grid;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 18px;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 42px;
+    background: #eef7ff;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+.theme-pager,
+.pager-ios {
+    display: flex;
+    justify-content: center;
+    margin: 34px 0 0 !important;
+}
+
+.search-form .el-form-item__label,
+.ios-label .el-form-item__label,
+.el-form-item__label {
+    color: #718096 !important;
+    font-weight: 800 !important;
+}
+
+.search-form .el-input__wrapper,
+.search-form .el-select__wrapper,
+.search-bar .el-input__wrapper,
+.glass-card .el-input__wrapper,
+.panel .el-input__wrapper,
+.panel .el-select__wrapper,
+.theme-search-card .el-input__wrapper,
+.theme-search-card .el-select__wrapper {
+    min-height: 46px;
+    border: 1px solid rgba(128, 143, 166, 0.14) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.58) !important;
+    box-shadow: none !important;
+}
+
+.page-title,
+.page-header h1,
+.header-section h1,
+.title {
+    margin: 0;
+    color: #1d2b46 !important;
+    font-size: 34px !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.04em;
+}
+
+.page-subtitle,
+.page-header p,
+.header-section p {
+    color: #718096 !important;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .theme-page,
+    .hotel-search-container,
+    .scenic-search-container,
+    .car-rental-container,
+    .restaurant-container,
+    .community-container,
+    .membership-container,
+    .imessage-container,
+    .passenger-list-container,
+    .map-page,
+    .page {
+        padding: 24px 14px 44px;
+    }
+}
